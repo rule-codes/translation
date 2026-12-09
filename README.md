@@ -1,6 +1,6 @@
 # translation
 
-Use this package when you need the operation "move by this offset" as a value that can be composed, inverted and applied, rather than the offset itself. Start from `Translation<Displacement>`, which stores one offset of any type, for example a swift-displacement `Displacement<3, Int>` or a `Swift.Duration`. For the offset as a plain value, use swift-displacement; for applying a translation to a point, enable the `Affine` trait, which brings in swift-affine and swift-displacement.
+Use this package when you need the operation "move by this offset" as a value that can be composed, inverted and applied, rather than the offset itself. Start from `Translation<Displacement>`, which stores one offset of any type, for example a displacement `Displacement<3, Int>` or a `Swift.Duration`. For the offset as a plain value, use displacement; for applying a translation to a point, enable the `Affine` trait, which brings in affine and displacement.
 
 ## Laws
 
