@@ -3,22 +3,6 @@ public struct Translation<Displacement> {
     public init(offset: Displacement) { self.offset = offset }
 }
 
-extension Translation {
-
-    public func composed<Failure: Swift::Error>(
-        with next: Self,
-        using combine: (Displacement, Displacement) throws(Failure) -> Displacement
-    ) throws(Failure) -> Self {
-        Self(offset: try combine(offset, next.offset))
-    }
-
-    public func inverted<Failure: Swift::Error>(
-        using inverse: (Displacement) throws(Failure) -> Displacement
-    ) throws(Failure) -> Self {
-        Self(offset: try inverse(offset))
-    }
-}
-
 extension Translation: Equatable where Displacement: Equatable {}
 extension Translation: Hashable where Displacement: Hashable {}
 extension Translation: Sendable where Displacement: Sendable {}

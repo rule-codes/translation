@@ -32,6 +32,7 @@ let package = Package(
                 .target(name: "Translation"),
                 .product(name: "Displacement", package: "displacement"),
                 .product(name: "Vector", package: "vector"),
+                .product(name: "Affine", package: "affine", condition: .when(traits: ["Affine"])),
             ]
         ),
     ],
