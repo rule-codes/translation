@@ -1,9 +1,34 @@
 # translation
 
-Use this package when you need the operation "move by this offset" as a value that can be composed, inverted and applied, rather than the offset itself. Start from `Translation<Displacement>`, which stores one offset of any type, for example a displacement `Displacement<3, Int>` or a `Swift.Duration`. For the offset as a plain value, use displacement; for applying a translation to a point, enable the `Affine` trait, which brings in affine and displacement.
+Use this package when you need the operation "move by this offset" as a value that can be composed, inverted and applied, rather than the offset itself.
 
-## Laws
+Class: atom.
 
-- Composition applies `self` first and `next` second: the closure form passes `(self.offset, next.offset)` in that order to `combine`, and the `AdditiveArithmetic` form returns `offset + next.offset`.
-- When the offset is `AdditiveArithmetic`, `identity` has offset `.zero` and `inverted()` has offset `.zero - offset`, so a translation composed with its inverse is `identity` and composing with `identity` leaves a translation unchanged.
-- Applying a translation to a point does no arithmetic of its own: it hands the offset to the `Affine` witness's `translated(_:by:)` and rethrows that witness's failure.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/translation", branch: "main")`
+- `.product(name: "Translation", package: "translation")`
+
+## Products
+
+- `Translation` (library)
+
+## Traits
+
+- `Affine`
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### Translation
+
+- `Translation` (struct)
