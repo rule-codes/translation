@@ -22,7 +22,7 @@ let package = Package(
             name: "Translation",
             dependencies: [
                 .product(name: "Displacement", package: "displacement"),
-                .product(name: "Affine", package: "affine"),
+                .product(name: "Affine", package: "affine", condition: .when(traits: ["Affine"])),
 
             ]
         ),
