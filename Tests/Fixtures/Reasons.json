@@ -1,0 +1,16 @@
+[
+  {
+    "place": "Sources/Translation/Translation.swift composed arithmetic",
+    "digest": "cacc84e1a9b056f5-c63764ded3bf43e7",
+    "claim": "precondition",
+    "reason": "The sum of the two offsets must have a value in the caller's own type: AdditiveArithmetic fixes +, which can neither throw nor return nothing. For Int a sum past Int.max stops the program, as + of Int does; for floating-point offsets none does. An exit test holds the exact boundary.",
+    "writer": 9693
+  },
+  {
+    "place": "Sources/Translation/Translation.swift inverted arithmetic",
+    "digest": "afc215703b0a0c5e-c63764ded3bf43e7",
+    "claim": "precondition",
+    "reason": "The negated offset must have a value in the caller's own type: AdditiveArithmetic fixes -, which can neither throw nor return nothing. For Int only Int.min has none and stops the program, as - of Int does; for floating-point offsets none does. An exit test holds the exact boundary.",
+    "writer": 9693
+  }
+]

@@ -18,5 +18,23 @@ extension `Translation Tests` {
             let operation = Translation(offset: Swift::Duration.seconds(3))
             #expect(operation.inverted().offset == .seconds(-3))
         }
+
+        #if os(macOS) || os(Linux) || os(Windows)
+            @Test(.timeLimit(.minutes(1)))
+            func `Composition reaches the largest offset and stops the program past it`() async {
+                #expect(Translation(offset: Int.max - 1).composed(with: Translation(offset: 1)).offset == .max)
+                await #expect(processExitsWith: .failure) {
+                    print(Translation(offset: Int.max).composed(with: Translation(offset: 1)))
+                }
+            }
+
+            @Test(.timeLimit(.minutes(1)))
+            func `The smallest offset has no inverse and stops the program`() async {
+                #expect(Translation(offset: Int.min + 1).inverted().offset == .max)
+                await #expect(processExitsWith: .failure) {
+                    print(Translation(offset: Int.min).inverted())
+                }
+            }
+        #endif
     }
 }
