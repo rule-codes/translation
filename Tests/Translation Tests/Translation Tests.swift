@@ -1,4 +1,5 @@
 import Displacement
+import Standard_Library_Extensions_Test_Support
 import Testing
 import Translation
 import Vector
@@ -20,7 +21,7 @@ extension `Translation Tests` {
         }
 
         #if os(macOS) || os(Linux) || os(Windows)
-            @Test(.timeLimit(.minutes(1)))
+            @Test(.hang)
             func `Composition reaches the largest offset and stops the program past it`() async {
                 #expect(Translation(offset: Int.max - 1).composed(with: Translation(offset: 1)).offset == .max)
                 await #expect(processExitsWith: .failure) {
@@ -28,7 +29,7 @@ extension `Translation Tests` {
                 }
             }
 
-            @Test(.timeLimit(.minutes(1)))
+            @Test(.hang)
             func `The smallest offset has no inverse and stops the program`() async {
                 #expect(Translation(offset: Int.min + 1).inverted().offset == .max)
                 await #expect(processExitsWith: .failure) {

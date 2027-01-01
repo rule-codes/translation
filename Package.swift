@@ -16,6 +16,7 @@ let package = Package(
         ),
         .package(url: "https://github.com/rule-codes/displacement", branch: "main"),
         .package(url: "https://github.com/rule-codes/vector", branch: "main"),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
@@ -33,6 +34,7 @@ let package = Package(
                 .product(name: "Displacement", package: "displacement"),
                 .product(name: "Vector", package: "vector"),
                 .product(name: "Affine", package: "affine", condition: .when(traits: ["Affine"])),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
     ],
